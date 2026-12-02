@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок английского: My Family (3 класс)</title>
+<style>
+  :root{
+    --board:#1f5c3a;
+    --board-dark:#17452c;
+    --chalk:#f7f3e8;
+    --chalk-dim:#d9d2bf;
+    --accent:#ffd166;
+    --accent2:#8ee3a1;
+    --danger:#ff8b8b;
+    --panel:rgba(255,255,255,0.08);
+    --panel-strong:rgba(255,255,255,0.14);
+    --shadow:0 18px 40px rgba(0,0,0,0.28);
+    --radius:18px;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:"Comic Sans MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.10), transparent 35%),
+      radial-gradient(circle at 85% 90%, rgba(0,0,0,0.18), transparent 40%),
+      linear-gradient(145deg, var(--board), var(--board-dark));
+    color:var(--chalk);
+    overflow:hidden;
+  }
+  .app{
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    padding:14px clamp(12px, 2.2vw, 28px) 14px;
+    gap:10px;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .brand .dot{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#ffb703);
+    display:grid;place-items:center;
+    color:#173d28;font-weight:900;font-size:20px;
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+    flex:0 0 auto;
+  }
+  .brand h1{
+    margin:0;font-size:clamp(16px,2.1vw,22px);line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand p{margin:0;font-size:12px;color:var(--chalk-dim);}
+  .progress-wrap{
+    display:flex;align-items:center;gap:10px;
+    min-width:180px;flex:1 1 260px;justify-content:flex-end;
+  }
+  .progress{
+    width:min(320px, 48vw);height:12px;border-radius:99px;
+    background:rgba(0,0,0,.28);overflow:hidden;
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .progress > i{
+    display:block;height:100%;width:0%;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));
+    transition:width .45s ease;
+  }
+  .step-label{font-size:13px;color:var(--chalk-dim);white-space:nowrap;}
+  main{flex:1;min-height:0;position:relative;}
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    gap:clamp(8px,1.4vh,16px);
+    background:var(--panel);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius);
+    padding:clamp(14px,2.2vw,26px);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .slide.active{display:flex;animation:in .35s ease both;}
+  @keyframes in{
+    from{opacity:0;transform:translateY(10px) scale(.995);}
+    to{opacity:1;transform:none;}
+  }
+  .slide-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;flex:0 0 auto;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--accent);font-weight:700;
+  }
+  .kicker span{
+    display:inline-grid;place-items:center;width:26px;height:26px;
+    border-radius:9px;background:rgba(255,209,102,.18);
+    border:1px solid rgba(255,209,102,.35);
+  }
+  h2{margin:0;font-size:clamp(20px,2.8vw,30px);line-height:1.12;}
+  .sub{margin:0;color:var(--chalk-dim);font-size:clamp(13px,1.5vw,16px);line-height:1.35;}
+  .content{
+    flex:1;min-height:0;display:grid;
+    gap:clamp(10px,1.6vw,18px);align-content:start;
+  }
+  .cols-2{grid-template-columns:1.05fr .95fr;}
+  .cols-3{grid-template-columns:1fr 1fr 1fr;}
+  @media (max-width:860px){
+    .cols-2,.cols-3{grid-template-columns:1fr;}
+    .slide{overflow:auto;}
+  }
+  .card{
+    background:var(--panel-strong);
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:14px;padding:clamp(12px,1.6vw,18px);min-width:0;
+  }
+  .card h3{margin:0 0 8px;font-size:clamp(15px,1.8vw,18px);color:var(--accent);}
+  .card p,.card li{
+    margin:0 0 6px;font-size:clamp(13px,1.45vw,15px);
+    line-height:1.45;color:var(--chalk);
+  }
+  .card ul{margin:0;padding-left:20px;}
+  .rule{
+    display:flex;gap:10px;align-items:flex-start;
+    background:rgba(0,0,0,.16);border-left:4px solid var(--accent);
+    border-radius:12px;padding:10px 12px;margin:8px 0;
+  }
+  .rule b{color:var(--accent);}
+  .mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:rgba(0,0,0,.22);padding:1px 6px;border-radius:6px;
+    color:#fff6d6;white-space:nowrap;
+  }
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;
+    font-weight:800;border-radius:12px;padding:11px 16px;
+    font-size:clamp(13px,1.5vw,15px);
+    transition:transform .12s ease, filter .12s ease, box-shadow .12s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),#ffb703);
+    color:#173d28;box-shadow:0 8px 18px rgba(0,0,0,.22);
+  }
+  .btn-primary:hover{filter:brightness(1.05);}
+  .btn-ghost{
+    background:rgba(255,255,255,.10);color:var(--chalk);
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.16);}
+  .btn-ok{background:linear-gradient(135deg,#8ee3a1,#4cc56a);color:#0f2a1a;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none;}
+  footer{
+    flex:0 0 auto;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .hint{font-size:12px;color:var(--chalk-dim);display:flex;align-items:center;gap:8px;}
+  .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  audio{width:100%;height:38px;filter:saturate(.9);}
+  .transcript{
+    font-size:clamp(12px,1.35vw,14px);line-height:1.5;color:var(--chalk);
+    background:rgba(0,0,0,.18);border:1px dashed rgba(255,255,255,.2);
+    border-radius:12px;padding:10px 12px;max-height:100%;
+  }
+  .transcript b{color:var(--accent);}
+  .q-list{display:flex;flex-direction:column;gap:8px;}
+  .q{
+    background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);
+    border-radius:12px;padding:10px 12px;
+  }
+  .q .q-title{font-weight:800;font-size:clamp(13px,1.45vw,15px);margin-bottom:6px;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{
+    cursor:pointer;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);color:var(--chalk);
+    border-radius:10px;padding:7px 11px;
+    font-size:clamp(12px,1.35vw,14px);font-family:inherit;transition:.15s ease;
+  }
+  .opt:hover{background:rgba(255,255,255,.14);}
+  .opt.sel{background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6);color:#fff4cf;}
+  .opt.correct{background:rgba(142,227,161,.25);border-color:#8ee3a1;}
+  .opt.wrong{background:rgba(255,139,139,.22);border-color:#ff8b8b;}
+  .feedback{font-size:13px;margin-top:6px;min-height:18px;color:var(--chalk-dim);}
+  .feedback.ok{color:#b8f5c6;}
+  .feedback.bad{color:#ffc1c1;}
+  .blanks{display:flex;flex-direction:column;gap:7px;font-size:clamp(13px,1.45vw,15px);line-height:1.6;}
+  .blanks .line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  input.fill{
+    font-family:inherit;font-size:inherit;color:#173d28;
+    background:#fff8e4;border:2px solid rgba(255,255,255,.35);
+    border-radius:9px;padding:4px 9px;min-width:96px;outline:none;
+  }
+  input.fill:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,209,102,.22);}
+  .big-center{
+    display:grid;place-items:center;text-align:center;height:100%;gap:14px;
+  }
+  .big-center h2{font-size:clamp(24px,4vw,44px);}
+  .big-center .sub{max-width:56ch;}
+  .emoji-row{font-size:clamp(28px,5vw,54px);letter-spacing:10px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;
+    background:rgba(142,227,161,.18);border:1px solid rgba(142,227,161,.45);color:#c9ffd6;
+  }
+  .score{font-size:clamp(16px,2vw,20px);font-weight:900;color:var(--accent);}
+  .mini-note{font-size:12px;color:var(--chalk-dim);line-height:1.4;}
+  .toggle-transcript{
+    background:none;border:none;color:var(--accent);
+    font-family:inherit;font-size:12px;cursor:pointer;
+    text-decoration:underline;padding:0;align-self:flex-start;
+  }
+  .hidden{display:none !important;}
+  .checkline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  @media (max-height:700px){
+    .slide{padding:12px;} .card{padding:10px;} .q{padding:8px 10px;}
+    header{padding-bottom:2px;} .brand p{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="dot">A</div>
+      <div>
+        <h1>Урок 1. My Family · 3 класс</h1>
+        <p>Чтение · Аудирование · Рассказ о семье</p>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span class="step-label" id="stepLabel">Этап 1 из 7</span>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. ВХОД В ТЕМУ -->
+    <section class="slide active" data-step="1">
+      <div class="content" style="height:100%">
+        <div class="big-center">
+          <div class="emoji-row">👨‍👩‍👧‍👦</div>
+          <div>
+            <div class="kicker"><span>1</span> Вход в тему</div>
+            <h2>My Family</h2>
+            <p class="sub">Сегодня мы научимся понимать рассказ о семье, читать слова с <b>th</b> и <b>sh</b> и рассказывать о своей семье.</p>
+          </div>
+          <div class="card" style="max-width:760px;text-align:left;">
+            <h3>Твоё действие</h3>
+            <p>Посмотри на картинку-эмодзи и ответь вслух на 2 вопроса:</p>
+            <ul>
+              <li>Who is this? — <i>This is my family.</i></li>
+              <li>Is your family big or small? — <i>My family is ...</i></li>
+            </ul>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="go(2)">Дальше →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ОБЪЯСНЕНИЕ -->
+    <section class="slide" data-step="2">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>2</span> Объяснение</div>
+          <h2>Правила чтения: th и sh</h2>
+          <p class="sub">Сначала научись читать слова, потом прочитай текст.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="speakRule()">🔊 Послушать правило</button>
+      </div>
+      <div class="content cols-2">
+        <div class="card">
+          <h3>Буквосочетание th</h3>
+          <div class="rule"><div><b>[ð]</b> — звонкий межзубный в служебных словах: <span class="mono">this</span>, <span class="mono">they</span>, <span class="mono">brother</span>, <span class="mono">mother</span>.</div></div>
+          <div class="rule"><div><b>[θ]</b> — глухой межзубный в остальных словах: <span class="mono">three</span>, <span class="mono">think</span>, <span class="mono">thank you</span>.</div></div>
+          <p class="mini-note">Кончик языка между зубами. Не «з» и не «с»!</p>
+        </div>
+        <div class="card">
+          <h3>Буквосочетание sh</h3>
+          <div class="rule"><div><b>[ʃ]</b> — мягкий «ш»: <span class="mono">she</span>, <span class="mono">Russia</span> <span class="mono">[ˈrʌʃə]</span>, <span class="mono">fish</span>, <span class="mono">shop</span>.</div></div>
+          <p><b>Твоё действие:</b> прочитай вслух слова из обеих колонок. Затем нажми «Проверить чтение».</p>
+          <button class="btn btn-ok" onclick="showReadCheck()">Проверить чтение</button>
+          <div id="readCheck" class="feedback"></div>
+        </div>
+      </div>
+      <footer>
+        <div class="hint">💡 Читай медленно и чётко.</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(1)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(3)">Дальше →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 3. ЧТЕНИЕ -->
+    <section class="slide" data-step="3">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>3</span> Практика: чтение</div>
+          <h2>Прочитай текст вслух</h2>
+          <p class="sub">Обрати внимание на слова с th и sh.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="speakText(document.getElementById('readingText').innerText)">🔊 Послушать текст</button>
+      </div>
+      <div class="content cols-2">
+        <div class="card">
+          <h3>Текст</h3>
+          <div class="transcript" id="readingText">
+            Hello! My name is Alex and I am eleven years old. I am from Russia. My family is not very big, we are four. My mum is a teacher and her name is Elena. My dad is a mechanic and his name is Victor. I have got a little sister, she is only five. We are a very friendly and happy family!
+          </div>
+        </div>
+        <div class="card">
+          <h3>Задание после чтения</h3>
+          <p><b>Твоё действие:</b> ответь на вопросы по тексту. Выбери правильный вариант.</p>
+          <div class="q-list" id="readingQuestions">
+            <div class="q" data-q="r1" data-correct="b">
+              <div class="q-title">1. How old is Alex?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) 10</button>
+                <button class="opt" data-v="b">B) 11</button>
+                <button class="opt" data-v="c">C) 12</button>
+              </div>
+            </div>
+            <div class="q" data-q="r2" data-correct="a">
+              <div class="q-title">2. Where is Alex from?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) Russia</button>
+                <button class="opt" data-v="b">B) London</button>
+                <button class="opt" data-v="c">C) New York</button>
+              </div>
+            </div>
+            <div class="q" data-q="r3" data-correct="b">
+              <div class="q-title">3. What is his mum’s job?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) A doctor</button>
+                <button class="opt" data-v="b">B) A teacher</button>
+                <button class="opt" data-v="c">C) A mechanic</button>
+              </div>
+            </div>
+            <div class="q" data-q="r4" data-correct="c">
+              <div class="q-title">4. How many people are in Alex’s family?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) 3</button>
+                <button class="opt" data-v="b">B) 5</button>
+                <button class="opt" data-v="c">C) 4</button>
+              </div>
+            </div>
+          </div>
+          <div class="checkline" style="margin-top:8px">
+            <button class="btn btn-ok" onclick="checkReading()">Проверить ответы</button>
+            <div class="feedback" id="readingFeedback"></div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="hint">💡 Сначала прочитай, потом отвечай.</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(2)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(4)">Дальше →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 4. АУДИРОВАНИЕ: ПОДГОТОВКА -->
+    <section class="slide" data-step="4">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>4</span> Аудирование: подготовка</div>
+          <h2>Перед прослушиванием</h2>
+          <p class="sub">Повтори слова, которые встретятся в рассказе Алекса.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="speakWords()">🔊 Послушать слова</button>
+      </div>
+      <div class="content cols-3">
+        <div class="card"><h3>a teacher</h3><p>учитель</p><p class="mini-note">My mum is a teacher.</p></div>
+        <div class="card"><h3>a mechanic</h3><p>механик</p><p class="mini-note">My dad is a mechanic.</p></div>
+        <div class="card"><h3>a little sister</h3><p>младшая сестра</p><p class="mini-note">I have got a little sister.</p></div>
+      </div>
+      <footer>
+        <div class="hint">🎧 Твоё действие: прочитай слова вслух и нажми «Дальше».</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(3)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(5)">Дальше →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 5. АУДИРОВАНИЕ: ТЕКСТ ПРО АЛЕКСА -->
+    <section class="slide" data-step="5">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>5</span> Практика: аудирование</div>
+          <h2>Послушай рассказ Алекса</h2>
+          <p class="sub">Выбери правильный вариант. Можно слушать 2 раза.</p>
+        </div>
+      </div>
+      <div class="content cols-2">
+        <div class="card">
+          <h3>Аудио</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-primary" onclick="speakText(document.getElementById('alexAudioText').innerText)">▶️ Послушать рассказ</button>
+            <button class="btn btn-ghost" onclick="window.speechSynthesis && window.speechSynthesis.cancel()">⏹ Остановить</button>
+            <p class="mini-note">Если озвучка не загрузилась, прочитайте текст ниже.</p>
+            <button class="toggle-transcript" onclick="toggleTranscript()">Показать/скрыть текст аудио</button>
+            <div class="transcript hidden" id="benTranscript">
+              Hello! My name is Alex and I am eleven years old. I am from Russia. My family is not very big, we are four. My mum is a teacher and her name is Elena. My dad is a mechanic and his name is Victor. I have got a little sister, she is only five. We are a very friendly and happy family!
+            </div>
+            <div id="alexAudioText" class="hidden">
+              Hello! My name is Alex and I am eleven years old. I am from Russia. My family is not very big, we are four. My mum is a teacher and her name is Elena. My dad is a mechanic and his name is Victor. I have got a little sister, she is only five. We are a very friendly and happy family!
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Вопросы</h3>
+          <div class="q-list" id="listeningQuestions">
+            <div class="q" data-q="l1" data-correct="b">
+              <div class="q-title">1. How old is Alex?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) 10</button>
+                <button class="opt" data-v="b">B) 11</button>
+                <button class="opt" data-v="c">C) 12</button>
+              </div>
+            </div>
+            <div class="q" data-q="l2" data-correct="a">
+              <div class="q-title">2. Where is Alex from?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) Russia</button>
+                <button class="opt" data-v="b">B) London</button>
+                <button class="opt" data-v="c">C) New York</button>
+              </div>
+            </div>
+            <div class="q" data-q="l3" data-correct="b">
+              <div class="q-title">3. What is his dad’s job?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) A doctor</button>
+                <button class="opt" data-v="b">B) A mechanic</button>
+                <button class="opt" data-v="c">C) A policeman</button>
+              </div>
+            </div>
+            <div class="q" data-q="l4" data-correct="c">
+              <div class="q-title">4. How many people are in Alex’s family?</div>
+              <div class="opts">
+                <button class="opt" data-v="a">A) 3</button>
+                <button class="opt" data-v="b">B) 5</button>
+                <button class="opt" data-v="c">C) 4</button>
+              </div>
+            </div>
+          </div>
+          <div class="checkline" style="margin-top:8px">
+            <button class="btn btn-ok" onclick="checkListening()">Проверить ответы</button>
+            <div class="feedback" id="listeningFeedback"></div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <div class="hint">🎧 Слушай внимательно: имя, возраст, город, профессии, сестра.</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(4)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(6)">Дальше →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 6. ГОВОРЕНИЕ -->
+    <section class="slide" data-step="6">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>6</span> Практика: устная речь</div>
+          <h2>Расскажи о своей семье</h2>
+          <p class="sub">Заполни пропуски и расскажи по опоре.</p>
+        </div>
+        <button class="btn btn-ghost" onclick="speakText('Hello! My name is ... and I am ... years old. I am from ... My family is ... My mum is a ... My dad is a ... I have got ...')">🔊 Послушать опору</button>
+      </div>
+      <div class="content cols-2">
+        <div class="card">
+          <h3>Опора для рассказа</h3>
+          <div class="blanks" id="speakingBlanks">
+            <div class="line">Hello! My name is <input class="fill" placeholder="имя"> and I am <input class="fill" placeholder="возраст"> years old.</div>
+            <div class="line">I am from <input class="fill" placeholder="город/страна">.</div>
+            <div class="line">My family is <input class="fill" placeholder="big / not very big / small">.</div>
+            <div class="line">My mum’s name is <input class="fill" placeholder="имя мамы"> and she is a <input class="fill" placeholder="профессия">.</div>
+            <div class="line">My dad’s name is <input class="fill" placeholder="имя папы"> and he is a <input class="fill" placeholder="профессия">.</div>
+            <div class="line">I have got / haven’t got <input class="fill" placeholder="a sister / a brother / a pet">.</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Сравни с Алексом</h3>
+          <p><b>Твоё действие:</b> скажи 2 предложения по образцу:</p>
+          <div class="transcript">
+            Alex is from Russia, and I am from ... .<br>
+            His dad is a mechanic, and my dad is a ... .
+          </div>
+          <p class="mini-note">Нажми «Я рассказал(а)», когда выполнишь задание.</p>
+          <button class="btn btn-ok" onclick="markSpoken()">Я рассказал(а)</button>
+          <div class="feedback" id="speakingFeedback"></div>
+        </div>
+      </div>
+      <footer>
+        <div class="hint">🗣 Говори медленно и полными предложениями.</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(5)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(7)">Дальше →</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 7. ИТОГ -->
+    <section class="slide" data-step="7">
+      <div class="slide-head">
+        <div>
+          <div class="kicker"><span>7</span> Проверка и итог</div>
+          <h2>Итог урока</h2>
+          <p class="sub">Проверь себя: чтение, аудирование и рассказ о семье.</p>
+        </div>
+        <div class="score" id="finalScore">Результат: —</div>
+      </div>
+      <div class="content cols-2">
+        <div class="card">
+          <h3>Что мы сделали</h3>
+          <ul>
+            <li>Прочитали текст о семье Алекса.</li>
+            <li>Повторили правила чтения <b>th</b> и <b>sh</b>.</li>
+            <li>Послушали рассказ Алекса и ответили на вопросы.</li>
+            <li>Рассказали о своей семье по опоре.</li>
+          </ul>
+          <div class="badge">✅ Урок завершён</div>
+        </div>
+        <div class="card">
+          <h3>Твоё действие</h3>
+          <p>Нажми «Показать результат», чтобы увидеть баллы за чтение и аудирование.</p>
+          <button class="btn btn-primary" onclick="showFinal()">Показать результат</button>
+          <div class="feedback" id="finalFeedback"></div>
+        </div>
+      </div>
+      <footer>
+        <div class="hint">💡 Дома: расскажи о семье родителям по опоре.</div>
+        <div class="nav">
+          <button class="btn btn-ghost" onclick="go(6)">← Назад</button>
+          <button class="btn btn-primary" onclick="go(1)">Начать снова</button>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const TOTAL_STEPS = 7;
+  let current = 1;
+  const answers = { reading: {}, listening: {} };
+  let spokenDone = false;
+
+  function go(step){
+    if(step < 1 || step > TOTAL_STEPS) return;
+    current = step;
+    document.querySelectorAll('.slide').forEach(s => {
+      s.classList.toggle('active', Number(s.dataset.step) === step);
+    });
+    document.getElementById('stepLabel').textContent = 'Этап ' + step + ' из ' + TOTAL_STEPS;
+    document.getElementById('progressBar').style.width = ((step / TOTAL_STEPS) * 100) + '%';
+  }
+
+  document.querySelectorAll('.q').forEach(q => {
+    const group = q.closest('.q-list').id;
+    const key = group === 'readingQuestions' ? 'reading' : 'listening';
+    q.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        q.querySelectorAll('.opt').forEach(b => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        answers[key][q.dataset.q] = btn.dataset.v;
+      });
+    });
+  });
+
+  function checkGroup(listId, feedbackId, key){
+    const list = document.getElementById(listId);
+    const qs = [...list.querySelectorAll('.q')];
+    let correct = 0;
+    qs.forEach(q => {
+      const chosen = answers[key][q.dataset.q];
+      q.querySelectorAll('.opt').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+        if(b.dataset.v === q.dataset.correct) b.classList.add('correct');
+        if(chosen && b.dataset.v === chosen && chosen !== q.dataset.correct) b.classList.add('wrong');
+      });
+      if(chosen === q.dataset.correct) correct++;
+    });
+    const fb = document.getElementById(feedbackId);
+    fb.textContent = 'Правильно: ' + correct + ' из ' + qs.length;
+    fb.className = 'feedback ' + (correct === qs.length ? 'ok' : 'bad');
+    return correct;
+  }
+
+  function checkReading(){
+    checkGroup('readingQuestions', 'readingFeedback', 'reading');
+  }
+  function checkListening(){
+    checkGroup('listeningQuestions', 'listeningFeedback', 'listening');
+  }
+
+  function showReadCheck(){
+    document.getElementById('readCheck').textContent = 'Молодец! Теперь прочитай текст на следующем этапе.';
+    document.getElementById('readCheck').className = 'feedback ok';
+  }
+
+  function toggleTranscript(){
+    document.getElementById('benTranscript').classList.toggle('hidden');
+  }
+
+  function markSpoken(){
+    spokenDone = true;
+    const fb = document.getElementById('speakingFeedback');
+    fb.textContent = 'Отлично! Ты рассказал(а) о своей семье.';
+    fb.className = 'feedback ok';
+  }
+
+  function showFinal(){
+    const r = Object.keys(answers.reading).filter(k => {
+      const q = document.querySelector('#readingQuestions .q[data-q="'+k+'"]');
+      return q && answers.reading[k] === q.dataset.correct;
+    }).length;
+    const l = Object.keys(answers.listening).filter(k => {
+      const q = document.querySelector('#listeningQuestions .q[data-q="'+k+'"]');
+      return q && answers.listening[k] === q.dataset.correct;
+    }).length;
+    const total = 8;
+    const score = r + l;
+    document.getElementById('finalScore').textContent = 'Результат: ' + score + ' / ' + total;
+    const fb = document.getElementById('finalFeedback');
+    fb.textContent = 'Чтение: ' + r + '/4 · Аудирование: ' + l + '/4' + (spokenDone ? ' · Говорение: выполнено' : '');
+    fb.className = 'feedback ok';
+  }
+
+  // --- ОЗВУЧКА ---
+
+  function speakSequence(words, rate){
+    if(!('speechSynthesis' in window)){
+      alert('Озвучка недоступна в этом браузере. Прочитайте слова вслух самостоятельно.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    let i = 0;
+    function next(){
+      if(i >= words.length) return;
+      const u = new SpeechSynthesisUtterance(words[i]);
+      u.lang = 'en-US';
+      u.rate = rate || 0.75;
+      u.onend = () => { i++; setTimeout(next, 300); };
+      window.speechSynthesis.speak(u);
+    }
+    next();
+  }
+
+  function speakRule(){
+    speakSequence([
+      'this', 'they', 'brother', 'mother',
+      'three', 'think', 'thank you',
+      'she', 'Russia', 'fish', 'shop'
+    ], 0.7);
+  }
+
+  function speakWords(){
+    speakSequence(['a teacher', 'a mechanic', 'a little sister'], 0.75);
+  }
+
+  function speakText(text){
+    if(!('speechSynthesis' in window)){
+      alert('Озвучка недоступна в этом браузере. Прочитайте текст вслух самостоятельно.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  go(1);
+</script>
+</body>
+</html>
